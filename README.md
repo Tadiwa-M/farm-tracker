@@ -48,7 +48,10 @@ The database enforces this (row level security), not just the screens.
    select id, 'Worker', 'worker' from auth.users where email = 'worker@farm.local';
    ```
 6. **Point the app at the project:** done. `web/js/config.js` holds the project URL and publishable key.
-7. **Host the `web` folder** on any static host: Netlify (drag and drop the folder), Cloudflare Pages or GitHub Pages.
+7. **Host the `web` folder:** the `gh-pages` branch of this repo holds it. Turn on GitHub Pages under
+   Settings → Pages → Deploy from a branch → `gh-pages`, `/ (root)`. Pages on a private repo needs GitHub Pro.
+   After changing anything in `web/`, publish it with:
+   `git subtree split --prefix web -b gh-pages && git push origin gh-pages --force`
    To try it locally first: `cd web && python3 -m http.server 8000`, then open http://localhost:8000.
 8. **On the worker's phone:** open the link, sign in, then browser menu → "Add to Home screen".
 
