@@ -1,6 +1,7 @@
 import { h, mount, field, form, money, today, message } from '../dom.js';
 import { products, openBatches, addSale } from '../data.js';
 import { backHome } from './nav.js';
+import { isOwner } from '../auth.js';
 
 export async function saleView() {
   const [items, batches] = await Promise.all([products(), openBatches()]);
@@ -9,7 +10,7 @@ export async function saleView() {
   const batchField = field('Batch', 'batch_id', {
     type: 'select', options: batches.map((b) => ({ value: b.id, label: b.name })),
   });
-  const total = h('p', { class: 'hint' });
+  const total = h('p', { class: 'total' });
 
   const el = form([
     field('Date', 'sold_on', { type: 'date', value: today(), required: true }),
@@ -54,7 +55,9 @@ export async function saleView() {
   sync();
 
   const noBatch = items.some((p) => p.is_livestock) && !batches.length
-    ? message('No broiler batch is open yet, so broiler sales can’t be saved. Ask the owner to add one.', 'err')
+    ? message(isOwner()
+      ? 'No broiler batch is open yet. Add one under Birds before saving a broiler sale.'
+      : 'No broiler batch is open yet, so broiler sales can’t be saved. Ask the owner to add one.', 'err')
     : null;
   mount(backHome(), h('h1', {}, 'Add a sale'), noBatch, el);
 }

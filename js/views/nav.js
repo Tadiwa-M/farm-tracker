@@ -1,10 +1,3 @@
-import { h } from '../dom.js';
-
-const links = [
-  ['#/dashboard', 'Profit'], ['#/batches', 'Broiler batches'],
-  ['#/pay', 'Workers & pay'], ['#/entries', 'Recent entries'],
-];
-
-// Links between the owner pages.
-export const ownerNav = () => h('nav', { class: 'nav' }, links.map(([href, label]) => h('a', { href }, label)));
-export const backHome = () => h('p', {}, h('a', { href: '#/' }, '← Back'));
+// The bottom tab bar now links the main pages, so the old in-page links render nothing.
+export const ownerNav = () => document.createDocumentFragment();
+export const backHome = () => document.createDocumentFragment();
