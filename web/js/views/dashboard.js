@@ -10,7 +10,10 @@ export async function dashboardView() {
     const month = `${picker.value}-01`;
     const [rows, sum] = await Promise.all([productMonth(month), monthSummary(month)]);
     if (!sum) return body.replaceChildren(h('p', { class: 'hint' }, 'Nothing recorded for this month yet.'));
+    const net = Number(sum.net_profit);
     body.replaceChildren(
+      h('div', { class: `stat${net < 0 ? ' neg' : ''}` },
+        h('div', { class: 'label' }, 'Net profit this month'), h('div', { class: 'value' }, money(net))),
       h('div', { class: 'card' },
         table([['This month'], ['USD', true]], [
           ['Sales', money(sum.revenue)],
